@@ -17,17 +17,29 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      return web;
+      throw UnsupportedError(
+        'DefaultFirebaseOptions have not been configured for web - '
+        'you can reconfigure this by running the FlutterFire CLI again.',
+      );
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        return ios;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for ios - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.macOS:
-        return macos;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for macos - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.windows:
-        return windows;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for windows - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -40,53 +52,12 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCXrUTeNKC3J9EpyZnMvkZ2cqqYPPh18eU',
-    appId: '1:557763037368:web:c07cb88ca196aaf52dcc4d',
-    messagingSenderId: '557763037368',
-    projectId: 'echo-8c567',
-    authDomain: 'echo-8c567.firebaseapp.com',
-    databaseURL: 'https://echo-8c567-default-rtdb.firebaseio.com',
-    storageBucket: 'echo-8c567.firebasestorage.app',
-  );
-
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyD0sk1bJIIgVexGgC2gDDFBB-dGwvFBaUg',
-    appId: '1:557763037368:android:00d57403bc8accfb2dcc4d',
+    appId: '1:557763037368:android:8e3fd03bc14694ae2dcc4d',
     messagingSenderId: '557763037368',
     projectId: 'echo-8c567',
     databaseURL: 'https://echo-8c567-default-rtdb.firebaseio.com',
     storageBucket: 'echo-8c567.firebasestorage.app',
   );
-
-  static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAm6ZlfBibi5u1nWyDP9imic7DiTBwk4Xo',
-    appId: '1:557763037368:ios:66a506999b6a13162dcc4d',
-    messagingSenderId: '557763037368',
-    projectId: 'echo-8c567',
-    databaseURL: 'https://echo-8c567-default-rtdb.firebaseio.com',
-    storageBucket: 'echo-8c567.firebasestorage.app',
-    iosBundleId: 'com.echo.journal',
-  );
-
-  static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyAm6ZlfBibi5u1nWyDP9imic7DiTBwk4Xo',
-    appId: '1:557763037368:ios:06b2eab6553251da2dcc4d',
-    messagingSenderId: '557763037368',
-    projectId: 'echo-8c567',
-    databaseURL: 'https://echo-8c567-default-rtdb.firebaseio.com',
-    storageBucket: 'echo-8c567.firebasestorage.app',
-    iosBundleId: 'com.example.echo',
-  );
-
-  static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCXrUTeNKC3J9EpyZnMvkZ2cqqYPPh18eU',
-    appId: '1:557763037368:web:974bd8e8ceeaae3b2dcc4d',
-    messagingSenderId: '557763037368',
-    projectId: 'echo-8c567',
-    authDomain: 'echo-8c567.firebaseapp.com',
-    databaseURL: 'https://echo-8c567-default-rtdb.firebaseio.com',
-    storageBucket: 'echo-8c567.firebasestorage.app',
-  );
-
 }

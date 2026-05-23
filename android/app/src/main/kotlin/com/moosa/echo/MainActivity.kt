@@ -1,4 +1,4 @@
-package com.echo.journal
+package com.moosa.echo
 
 import io.flutter.embedding.android.FlutterActivity
 
